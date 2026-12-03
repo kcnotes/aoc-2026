@@ -4,7 +4,7 @@ import readline from "node:readline";
 const fileStream = fs.createReadStream("input/day-3.txt");
 const rl = readline.createInterface({
   input: fileStream,
-  crlfDelay: Infinity, // Recognizes all instances of CR LF ('\r\n') as a single line break
+  crlfDelay: Infinity,
 });
 
 const grid: string[][] = [];
