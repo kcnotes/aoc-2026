@@ -53,19 +53,19 @@ const buttons = [...data.matchAll(/\[(.*?)\]/g), [null, 'noop']].map(r => r[1])
 
 const values: Set<number> = new Set();
 
-// buttons.forEach((b1) => {
-//     buttons.forEach((b2) => {
-//         buttons.forEach((b3) => {
-//             let value = 0;
-//             [b1, b2, b3].forEach((b) => {
-//                 value = b?.ins?.act(value, b?.val);
-//             });
-//             if (!values.has(value)) {
-//                 console.log(b1.val, b2.val, b3.val, '=', value);
-//             }
-//             values.add(value);
-//         });
-//     });
-// });
+buttons.forEach((b1) => {
+    buttons.forEach((b2) => {
+        buttons.forEach((b3) => {
+            let value = 0;
+            [b1, b2, b3].forEach((b) => {
+                value = b?.ins?.act(value, b?.val);
+            });
+            if (!values.has(value)) {
+                console.log(b1.val, b2.val, b3.val, '=', value);
+            }
+            values.add(value);
+        });
+    });
+});
 
-// console.log([...values].filter(v => Boolean(v)).reduce((prev, curr) => prev + curr, 0));
+console.log([...values].filter(v => Boolean(v)).reduce((prev, curr) => prev + curr, 0));
